@@ -4,18 +4,18 @@
         \item The \emph{size} $\kappa(S)$ as the cardinality of $S$.
         \item The \emph{weight} $\lambda(S)$ as the cardinality of the Boolean ring $\operatorname{Cont}(S,\mathbb{F}_2)$.
     \end{itemize}
-    For an uncountable cardinal $\lambda$, we say that $S$ is $\lambda$\emph{-light} if $\lambda(S)< \lambda$. The category of $\lambda$-light profinite sets will be denoted as $\mathsf{Prof}_\lambda$. In particular, for $\lambda=\aleph_1$ (the first uncountable cardinal), we say that $S$ is \emph{light} if $\lambda(S)$ is countable.
+    For an uncountable cardinal $\lambda$, we say that $S$ is $\lambda$\emph{-light} if $\lambda(S)< \lambda$. The category of $\lambda$-light profinite sets will be denoted as $\mathsf{Prof}_\lambda$. In particular, for $\lambda=\aleph_1$, we say that $S$ is \emph{light} if $\lambda(S)$ is countable.
 \end{definition}
 
 We note that, if $\kappa(S)$ is infinite, $\lambda(S)$ coincides with the cardinality of the smallest index set $I$ for which there exists a presentation
 \[S=\lim_{i\in I}S_i,\]
-with each $S_i$ finite and discrete. Moreover, if $\lambda$ is an uncountable strong limit cardinal, a profinite set $S$ is $\lambda$-light if and only if $\kappa(S)<\lambda$.
+with each $S_i$ finite and discrete. Moreover, if $\lambda$ is an uncountable strong limit cardinal, a profinite set $S$ is $\lambda$-light if and only if $\kappa(S)<\lambda$. In particular, this formalism recovers the one in \cite{scholze2019condensed}.
 
 \begin{definition}
     We define a Grothendieck topology on $\mathsf{Prof}_\lambda$ by saying that $\{S_i\to S\}_{i\in I}$ is a covering if $I$ is finite and $\bigsqcup_{i\in I}S_i\to S$ is surjective. For a presentable category $\mathsf{V}$, we denote by $\mathsf{Cond}_\lambda(\mathsf{V})$ the category of $\mathsf{V}$-valued hypersheaves on $\mathsf{Prof}_\lambda$.
 \end{definition}
 
-According to \cite[Prop.~A.5.7.2]{lurie2018spectral}, an object of $\mathsf{Cond}_\lambda(\mathsf{V})$ is the same as a functor $X\colon \mathsf{Prof}_\lambda^{\mathrm{op}}\to \mathsf{V}$ satisfying the following conditions:
+According to \cite[Prop.~A.3.16]{mann2022padic6functorformalismrigidanalytic}, an object of $\mathsf{Cond}_\lambda(\mathsf{V})$ is the same as a functor $X\colon \mathsf{Prof}_\lambda^{\mathrm{op}}\to \mathsf{V}$ satisfying the following conditions:
 \begin{enumerate}[label=(\roman*)]
     \item For a collection $\{S_i\}_{i\in I}$ of $\lambda$-light profinite sets indexed by a finite set $I$, the natural map
     \[X\mleft(\coprod_{i\in I}S_i\mright)\to \prod_{i\in I}X(S_i)\]
@@ -24,7 +24,7 @@ According to \cite[Prop.~A.5.7.2]{lurie2018spectral}, an object of $\mathsf{Cond
     \[X(S)\to \lim_{n\in \Delta}X(S_n)\]
     is an equivalence.
 \end{enumerate}
-If $\mathsf{V}$ is an $n$-category for some finite $n$, it suffices to check the second condition above on \v{C}ech nerves \cite[Lem.~6.5.2.9]{lurie2009HTT}. We also note that the category $\mathsf{Cond}_\lambda(\mathsf{V})$ is presentable and equivalent to the tensor product $\mathsf{Cond}_\lambda(\mathsf{Ani})\otimes \mathsf{V}$ \cite[Lem.~A.4.22]{heyer20246functorformalismssmoothrepresentations}.
+If $\mathsf{V}$ is an $(n,1)$-category for some finite $n$, it suffices to check the second condition above on \v{C}ech nerves \cite[Lem.~6.5.2.9]{lurie2009HTT}. We also note that the category $\mathsf{Cond}_\lambda(\mathsf{V})$ is presentable and equivalent to the tensor product $\mathsf{Cond}_\lambda(\mathsf{Ani})\otimes \mathsf{V}$ \cite[Lem.~A.4.22]{heyer20246functorformalismssmoothrepresentations}.
 
 \begin{lemma}\label{compact condensed anima}
     Let $S$ be a $\lambda$-light profinite set. The representable presheaf $\underline{S}\colon \mathsf{Prof}_\lambda^{\mathrm{op}}\to \mathsf{Set}\subset \mathsf{Ani}$, defined as $\underline{S}(T)=\operatorname{Cont}(T,S)$ is an $\aleph_1$-compact object of $\mathsf{Cond}_\lambda(\mathsf{Ani})$.
@@ -127,9 +127,9 @@ Contrary to what one might expect, the category $\mathsf{Ring}$ of (animated) co
 \[\mathsf{CAlg}(\mathsf{Ab})\simeq \mathsf{CAlg}\mleft(\mathsf{Mod}_{\mathsf{H}\mathbb{Z}}(\mathsf{Sp}^{\mathrm{cn}})\mright)\simeq\mathsf{CAlg}(\mathsf{Sp}^{\mathrm{cn}})_{\mathsf{H}\mathbb{Z}/}.\]
 The universal property of animation \cite[Prop.~5.5.8.15]{lurie2009HTT} provides a sifted-colimit-preserving extension
 \[\Theta\colon \mathsf{Ring}\to\mathsf{CAlg}(\mathsf{Sp}^{\mathrm{cn}})_{\mathsf{H}\mathbb{Z}/}\]
-of the Eilenberg--MacLane functor $\mathsf{H}\colon \mathsf{Poly}\to\mathsf{CAlg}(\mathsf{Sp}^{\mathrm{cn}})_{\mathsf{H}\mathbb{Z}/}$. While $\Theta$ is not an equivalence, the corresponding functor obtained after replacing $\mathbb{Z}$ by $\mathbb{Q}$ is an equivalence.
+of the Eilenberg--MacLane functor $\mathsf{H}\colon \mathsf{Poly}\to\mathsf{CAlg}(\mathsf{Sp}^{\mathrm{cn}})_{\mathsf{H}\mathbb{Z}/}$.
 
-That being said, $\Theta$ will be useful in our study of $\mathsf{Ring}$. Indeed, by \cite[Prop.~25.1.2.2]{lurie2018spectral}, the functor $\Theta$ is conservative and preserves all small limits and colimits. The following lemma establishes another important property of $\Theta$.
+While $\Theta$ is not an equivalence, it is useful in the study of $\mathsf{Ring}$. By \cite[Prop.~25.1.2.2]{lurie2018spectral}, the functor $\Theta$ is conservative and preserves all small limits and colimits. The following lemma establishes another important property of $\Theta$.
 
 \begin{lemma}\label{Theta preserves kappa-compact objects}
     The functor $\Theta\colon \mathsf{Ring}\to \mathsf{CAlg}(\mathsf{Sp}^\mathrm{cn})_{\mathsf{H}\mathbb{Z}/}$ preserves $\aleph_1$-compact objects. Consequently, $\Theta$ is a map in $\mathsf{Pr}^\mathsf{L}_{\aleph_1}$.
@@ -156,7 +156,7 @@ That being said, $\Theta$ will be useful in our study of $\mathsf{Ring}$. Indeed
     Since sifted colimits (in particular, $\aleph_1$-filtered colimits) in $\mathsf{Ring}$ are computed pointwise, the $\aleph_1$-compactness of $\mathsf{H}\mathbb{Z}[x_1,\dots,x_n]$ implies that $\Theta^R$ preserves $\aleph_1$-filtered colimits.
 \end{proof}
 
-For an object $\mathsf{W}$ of $\mathsf{CAlg}(\mathsf{Pr}^\mathsf{L}_\kappa)$, the natural equivalence
+For an object $\mathsf{W}$ of $\mathsf{CAlg}(\mathsf{Pr}^\mathsf{L}_\kappa)$, endow $\mathsf{Fun}(\mathsf{Prof}_\lambda^\mathrm{op},\mathsf{W})$ with the pointwise symmetric monoidal structure. Then, the natural equivalence
 \[\mathsf{Fun}(\mathsf{Prof}_\lambda^\mathrm{op},\mathsf{CAlg}(\mathsf{W}))\simeq \mathsf{CAlg}(\mathsf{Fun}(\mathsf{Prof}_\lambda^\mathrm{op},\mathsf{W}))\]
 is compatible with hypersheafification and therefore induces an equivalence
 \[\mathsf{Cond}_\lambda(\mathsf{CAlg}(\mathsf{W}))\simeq\mathsf{CAlg}(\mathsf{Cond}_\lambda(\mathsf{W}));\]

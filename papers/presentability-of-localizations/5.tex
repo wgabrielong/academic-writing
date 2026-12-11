@@ -33,7 +33,7 @@ The proof of this theorem requires us to reinterpret each of the three condition
 In the same spirit, we introduce the following connective analogue of Definition~\ref{def panring}.
 
 \begin{definition}\label{def connective panring}
-We denote by $\mathsf{PAnRing}^\mathrm{cn}_\lambda$ the full category of $\mathsf{P}_\lambda^\mathrm{cn}$ spanned by pairs $A=(A^{\triangleright},\mathsf{D}(A)_{\geq0})$, consisting of a $\lambda$-light condensed ring $A^{\triangleright}$ and a full subcategory $\mathsf{D}(A)_{\geq0}$ of $\mathsf{D}(A^{\triangleright})_{\geq0}$ such that: 
+We denote by $\mathsf{PAnRing}^\mathrm{cn}_\lambda$ the full subcategory of $\mathsf{P}_\lambda^\mathrm{cn}$ spanned by pairs $A=(A^{\triangleright},\mathsf{D}(A)_{\geq0})$, consisting of a $\lambda$-light condensed ring $A^{\triangleright}$ and a full subcategory $\mathsf{D}(A)_{\geq0}$ of $\mathsf{D}(A^{\triangleright})_{\geq0}$ such that: 
     \begin{enumerate}[label=(\roman*)]
         \item The full subcategory $\mathsf{D}(A)_{\geq0}\subset\mathsf{D}(A^{\triangleright})_{\geq0}$ is closed under small limits and colimits (hence the inclusion admits a left adjoint, which we still denote by $-\otimes_{A^{\triangleright}}A$);
         \item For every $M \in \mathsf{D}(A^\triangleright)_{\geq0}$ and $N \in \mathsf{D}(A)_{\geq0}$, the object $\tau_{\geq 0}\underline{\operatorname{Hom}}(M,N)$ lies in $\mathsf{D}(A)_{\geq0}$.
@@ -61,7 +61,7 @@ Now let $A^\triangleright$ be a $\lambda$-light condensed ring. By Lemma~\ref{t-
 	\arrow[hook, from=1-1, to=2-1]
 	\arrow["{\Psi_\lambda}"', dashed, from=1-1, to=2-2]
 	\arrow["{-\otimes\mathsf{Sp}}", from=1-2, to=1-4]
-	\arrow[hook, from=1-4, to=2-4]
+	\arrow[from=1-4, to=2-4]
 	\arrow[from=2-1, to=3-1]
 	\arrow[from=2-2, to=2-4]
 	\arrow[from=2-2, to=3-2]
@@ -70,23 +70,46 @@ Now let $A^\triangleright$ be a $\lambda$-light condensed ring. By Lemma~\ref{t-
 	\arrow["{\mathsf{D}(-)}", from=3-2, to=3-4]
 \end{tikzcd}\]
 
+We seek to show that $\Psi_{\lambda}$ defines an equivalence of categories $\mathsf{PAnRing}^{\mathrm{cn}}_{\lambda}\simeq\mathsf{PAnRing}_{\lambda}$ by constructing an inverse functor. By Proposition~\ref{D is a map in Pr_k}, the functor $\mathsf{D}(-)$ is the composite of $\mathsf{D}(-)_{\geq0}$ with $\mathsf{Sp}\sqcup-$, the latter being left adjoint to the restriction-of-scalars functor
+\[\mathsf{CAlg}(\mathsf{Pr}^{\mathsf{L}}_{\aleph_{1}})_{\mathsf{Sp}\sqcup\mathsf{W}/}\to\mathsf{CAlg}(\mathsf{Pr}^{\mathsf{L}}_{\aleph_{1}})_{\mathsf{W}/},\qquad \mathsf{W}=\mathsf{Cond}_{\lambda}(\mathsf{Ab}).\]
+The unit of this adjunction then yields a natural transformation $\mathsf{D}(-)_{\geq0}\hookrightarrow\mathsf{D}(-)$ of functors $\mathsf{Cond}_{\lambda}(\mathsf{Ring})\to\mathsf{CAlg}(\mathsf{Pr}^{\mathsf{L}}_{\aleph_{1}})_{\mathsf{W}/}$, encoding the inclusion of the connective objects of the $t$-structure. By $t$-exactness of scalar restriction, \cite[Cor.~4.7.4.18]{higheralgebra} gives a natural transformation $\mathsf{D}(-)_{\geq0}\hookrightarrow\mathsf{D}(-)$ of functors $\mathsf{Cond}_{\lambda}(\mathsf{Ring})^\mathrm{op}\to\widehat{\mathsf{Cat}}$, functorial in restriction-of-scalars.
+
+By currying, we obtain a functor $\alpha\colon \mathsf{Cond}_{\lambda}(\mathsf{Ring})^{\mathrm{op}}\to\mathsf{FF}$. Similarly, denoting by $\beta$ the opposite of the natural functor $\mathsf{P}_\lambda\to \mathsf{FF}^\mathrm{op}$, we obtain the commutative diagram
+% https://q.uiver.app/#q=WzAsMTAsWzIsMSwiXFxtYXRoc2Z7RnVufShcXExhbWJkYV97Mn1eezJ9LFxcd2lkZWhhdHtcXG1hdGhzZntDYXR9fSkiXSxbMiwyLCJcXG1hdGhzZntGdW59KFxcRGVsdGFeMSxcXHdpZGVoYXR7XFxtYXRoc2Z7Q2F0fX0pIl0sWzMsMiwiXFx3aWRlaGF0e1xcbWF0aHNme0NhdH19LiJdLFszLDEsIlxcbWF0aHNme0Z1bn0oXFxEZWx0YV4xLFxcd2lkZWhhdHtcXG1hdGhzZntDYXR9fSkiXSxbMSwwLCJcXG1hdGhzZntQfV97XFxsYW1iZGF9XntcXG1hdGhybXtvcH19Il0sWzIsMCwiXFxtYXRoc2Z7Q29uZH1fXFxsYW1iZGEoXFxtYXRoc2Z7UmluZ30pXlxcbWF0aHNme29wfSJdLFswLDIsIlxcbWF0aHNme0ZGfSJdLFszLDAsIlxcbWF0aHNme0ZGfSJdLFswLDAsIlxcbWF0aHNme1BBblJpbmd9X1xcbGFtYmRhXlxcbWF0aHJte29wfSJdLFswLDEsIlxcbWF0aHNme1B9X3tcXGxhbWJkYX1ee1xcbWF0aHJte29wfX0iXSxbMCwxXSxbMywyLCJcXG9wZXJhdG9ybmFtZXtldn1fMSJdLFsxLDIsIlxcb3BlcmF0b3JuYW1le2V2fV8xIl0sWzAsM10sWzQsNV0sWzYsMSwiIiwyLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbNSw3LCJcXGFscGhhIl0sWzcsMywiIiwwLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifX19XSxbOCw0LCIiLDAseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFs4LDksIiIsMix7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzksNiwiXFxiZXRhIiwyXV0=
+\[\begin{tikzcd}[ampersand replacement=\&]
+	{\mathsf{PAnRing}_\lambda^\mathrm{op}} \& {\mathsf{P}_{\lambda}^{\mathrm{op}}} \& {\mathsf{Cond}_\lambda(\mathsf{Ring})^\mathsf{op}} \& {\mathsf{FF}} \\
+	{\mathsf{P}_{\lambda}^{\mathrm{op}}} \&\& {\mathsf{Fun}(\Lambda_{2}^{2},\widehat{\mathsf{Cat}})} \& {\mathsf{Fun}(\Delta^1,\widehat{\mathsf{Cat}})} \\
+	{\mathsf{FF}} \&\& {\mathsf{Fun}(\Delta^1,\widehat{\mathsf{Cat}})} \& {\widehat{\mathsf{Cat}}.}
+	\arrow[hook, from=1-1, to=1-2]
+	\arrow[hook, from=1-1, to=2-1]
+	\arrow[from=1-2, to=1-3]
+	\arrow["\alpha", from=1-3, to=1-4]
+	\arrow[hook, from=1-4, to=2-4]
+	\arrow["\beta"', from=2-1, to=3-1]
+	\arrow[from=2-3, to=2-4]
+	\arrow[from=2-3, to=3-3]
+	\arrow["{\operatorname{ev}_1}", from=2-4, to=3-4]
+	\arrow[hook, from=3-1, to=3-3]
+	\arrow["{\operatorname{ev}_1}", from=3-3, to=3-4]
+\end{tikzcd}\]
+The universal property of the cartesian square in the bottom right of this diagram then induces a functor $\gamma\colon\mathsf{PAnRing}_\lambda^\mathrm{op}\to \mathsf{Fun}(\Lambda_{2}^{2},\widehat{\mathsf{Cat}})$ acting on objects by
+\[(B^{\tri},\mathsf{D}(B))\mapsto\mleft[\mathsf{D}(B)\hookrightarrow\mathsf{D}(B^{\tri})\hookleftarrow\mathsf{D}(B^{\tri})_{\geq0}\mright].\]
+
+Arguing as in the proof of Theorem~\ref{walking localization}, restriction along $\Lambda^{2}_{2}\hookrightarrow\Delta^{1}\times\Delta^{1}$ admits a right adjoint
+\[\mathsf{Fun}(\Lambda_{2}^{2},\widehat{\mathsf{Cat}})\to \mathsf{Fun}(\Delta^1\times\Delta^1,\widehat{\mathsf{Cat}})\]
+which sends a cospan to the associated pullback square. Since $\mathsf{D}(B)$ and $\mathsf{D}(B^{\tri})_{\geq0}$ are full subcategories of $\mathsf{D}(B^{\tri})$ closed under equivalence, \cite[Tag \href{https://kerodon.net/tag/01EX}{01EX}]{kerodon} implies that the respective inclusions are isofibrations, hence the pullback of the cospan is computed as the na\"{i}ve fibered product \cite[Tag \href{https://kerodon.net/tag/033T}{033T}]{kerodon}, which is the intersection $\mathsf{D}(B)\cap\mathsf{D}(B^{\tri})_{\geq0}$. Composing $\gamma$ with this right adjoint and then restricting to one side of the resulting square, we obtain a functor $\mathsf{PAnRing}_\lambda^\mathrm{op}\to \mathsf{Fun}(\Delta^1,\widehat{\mathsf{Cat}})$ that acts on objects as
+\[(B^{\tri},\mathsf{D}(B))\mapsto\mleft[\mathsf{D}(B)\cap \mathsf{D}(B^{\tri})_{\geq0}\hookrightarrow\mathsf{D}(B^{\tri})_{\geq0}\mright].\]
+This functor factors through $\mathsf{P}_{\lambda}^{\mathrm{cn},\mathrm{op}}$, so passing to opposites yields a functor
+\[\Xi_{\lambda}\colon\mathsf{PAnRing}_{\lambda}\to\mathsf{P}_{\lambda}^{\mathsf{cn}}\]
+given on objects by $(B^{\tri},\mathsf{D}(B))\mapsto(B^{\tri},\mathsf{D}(B)\cap\mathsf{D}(B^{\tri})_{\geq0})$.
+
 \begin{lemma}\label{preanalytic rings are determined by connective halves}
-The functor $\Psi_\lambda\colon \mathsf{PAnRing}_\lambda^{\mathrm{cn}}\to \mathsf{P}_\lambda$ is fully faithful, with essential image $\mathsf{PAnRing}_\lambda$. In particular, it induces an equivalence $\mathsf{PAnRing}_\lambda^{\mathrm{cn}}\simeq \mathsf{PAnRing}_\lambda$.
+The functors $\Psi_\lambda\colon \mathsf{PAnRing}_\lambda^\mathrm{cn}\to \mathsf{P}_\lambda$ and $\Xi_{\lambda}\colon\mathsf{PAnRing}_{\lambda}\to\mathsf{P}^{\mathrm{cn}}_{\lambda}$ restrict to mutually inverse equivalences of categories
+\[\Psi_\lambda\colon \mathsf{PAnRing}_\lambda^\mathrm{cn}\xleftrightarrow{\hspace{0.5em} \sim \hspace{0.5em} } \mathsf{PAnRing}_{\lambda}:\hspace{-0.07em}\Xi_\lambda.\]
 \end{lemma}
 
 \begin{proof}
-We first outline the argument, before giving the details of each step. After observing that the essential image of $\Psi_\lambda$ is contained in $\mathsf{PAnRing}_\lambda$, we obtain a commutative diagram
-% https://q.uiver.app/#q=WzAsMyxbMiwwLCJcXG1hdGhzZntQQW5SaW5nfV9cXGxhbWJkYSJdLFsxLDEsIlxcbWF0aHNme0NvbmR9X1xcbGFtYmRhKFxcbWF0aHNme1Jpbmd9KSwiXSxbMCwwLCJcXG1hdGhzZntQQW5SaW5nfV9cXGxhbWJkYV5cXG1hdGhybXtjbn0iXSxbMCwxLCJVIl0sWzIsMCwiXFxQc2lfXFxsYW1iZGEiXSxbMiwxLCJVXlxcbWF0aHJte2NufSIsMl1d
-\[\begin{tikzcd}[ampersand replacement=\&,column sep = tiny]
-	{\mathsf{PAnRing}_\lambda^\mathrm{cn}} \&\& {\mathsf{PAnRing}_\lambda} \\
-	\& {\mathsf{Cond}_\lambda(\mathsf{Ring}),}
-	\arrow["{\Psi_\lambda}", from=1-1, to=1-3]
-	\arrow["{U^\mathrm{cn}}"', from=1-1, to=2-2]
-	\arrow["U", from=1-3, to=2-2]
-\end{tikzcd}\]
-where $U^\mathrm{cn}$ and $U$ forget the categories of complete modules. We then show that both $U^\mathrm{cn}$ and $U$ are cocartesian fibrations and that $\Psi_\lambda$ preserves cocartesian maps. According to \cite[Tag~\href{https://kerodon.net/tag/028B}{028B}]{kerodon}, it therefore suffices to show that $\Psi_\lambda$ induces an equivalence on each fiber. On fibers, this reduces to the classical fact that pre-analytic ring structures can be encoded in terms of abelian categories.
-
-\textsc{Step I: The essential image of $\Psi_\lambda$ is contained in $\mathsf{PAnRing}_\lambda$.} Let $(A^\triangleright,\mathsf{D}(A)_{\geq 0})$ be an object of $\mathsf{PAnRing}_\lambda^\mathrm{cn}$. Since stabilization is a 2-functor \cite[Rem.~6.1.7]{CLL}, we obtain an adjunction
+\textsc{Step I: The essential image of $\Psi_\lambda$ is contained in $\mathsf{PAnRing}_\lambda$.} Let $(A^\triangleright,\mathsf{D}(A)_{\geq 0})$ be an object of $\mathsf{PAnRing}_\lambda^\mathrm{cn}$. Since stabilization is a 2-functor (see the proof of Lemma~\ref{loc bar symmetric monoidal}), we obtain an adjunction
 % https://q.uiver.app/#q=WzAsMixbMCwwLCJcXG1hdGhzZntEfShBKV97XFxnZXEgMH1cXG90aW1lcyBcXG1hdGhzZntTcH0iXSxbMiwwLCJcXG1hdGhzZntEfShBXlxcdHJpYW5nbGVyaWdodClfe1xcZ2VxIDB9XFxvdGltZXMgXFxtYXRoc2Z7U3B9LiJdLFswLDEsIiIsMCx7ImN1cnZlIjotM31dLFsxLDAsIiIsMCx7ImN1cnZlIjotMywic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJib3R0b20ifX19XSxbMiwzLCIiLDIseyJsZXZlbCI6MSwic3R5bGUiOnsibmFtZSI6ImFkanVuY3Rpb24ifX1dXQ==
 \[\begin{tikzcd}[ampersand replacement=\&]
 	{\mathsf{D}(A^\triangleright)_{\geq 0}\otimes \mathsf{Sp}} \&\& {\mathsf{D}(A)_{\geq 0}\otimes \mathsf{Sp}.}
@@ -102,67 +125,55 @@ endows $\mathsf{D}(A)_{\geq 0}$ with a symmetric monoidal structure for which th
 \[(-\otimes_{A^\triangleright}A)\otimes\mathsf{Sp}.\]
 In particular, this functor is \emph{compatible with the symmetric monoidal structure} in the sense of \cite[Def.~2.2.1.6]{higheralgebra}. Condition~(ii) of Definition~\ref{def panring} now follows from \cite[Lem.~7.5]{reflectionprinciple}.
 
-Finally, condition~(iii) of Definition~\ref{def panring} follows by applying \cite[Prop.~C.3.1.1]{lurie2018spectral} to the inclusion $\mathsf{D}(A)_{\geq 0}\hookrightarrow\mathsf{D}(A^\triangleright)_{\geq 0}$ and to the completion functor $-\otimes_{A^\triangleright}A$. 
+Finally, note that $\mathsf{D}(A)_{\geq 0}$ is a Grothendieck prestable category: we verified that it is presentable, it is prestable by \cite[Prop.~C.1.2.2]{lurie2018spectral}, and filtered colimits in it are left exact \cite[Prop.~C.1.4.1]{lurie2018spectral}. Thus, condition~(iii) of Definition~\ref{def panring} follows by applying \cite[Prop.~C.3.1.1]{lurie2018spectral} to the inclusion $\mathsf{D}(A)_{\geq 0}\hookrightarrow\mathsf{D}(A^\triangleright)_{\geq 0}$ and to the completion functor. 
 
-\textsc{Step II: $U^\mathrm{cn}$ and $U$ are cocartesian fibrations.} We treat $U$, as the same argument applies to $U^\mathrm{cn}$. Let $A=(A^\triangleright,\mathsf{D}(A))$ be a $\lambda$-light pre-analytic ring, and let $\varphi\colon A^\triangleright\to B^\triangleright$ be a morphism of $\lambda$-light condensed rings. Write $B^\triangleright_{/A}$ for the induced pre-analytic ring structure on $B^\triangleright$ \cite[Lem.~4.1.9]{camargo2026notessolidgeometry}. Thus, we have a pushout square of $\lambda$-light pre-analytic rings
-    % https://q.uiver.app/#q=WzAsNCxbMCwwLCJBXlxcdHJpYW5nbGVyaWdodCJdLFswLDEsIkJeXFx0cmlhbmdsZXJpZ2h0Il0sWzEsMCwiQSJdLFsxLDEsIkJeXFx0cmlhbmdsZXJpZ2h0L0EuIl0sWzAsMl0sWzIsMywiZiJdLFswLDEsImZeXFx0cmlhbmdsZXJpZ2h0IiwyXSxbMSwzXV0=
+\textsc{Step II: The essential image of $\Xi_\lambda$ is contained in $\mathsf{PAnRing}_\lambda^\mathrm{cn}$.} Let $(B^{\tri},\mathsf{D}(B))$ be an object of $\mathsf{PAnRing}_{\lambda}$. We claim that the full subcategory $\mathsf{D}(B)\subseteq \mathsf{D}(B^\triangleright)$ is stable under the truncation functor $\tau_{\geq 0}$. For that, fix $M\in \mathsf{D}(B)$. Since $M$ is complete, the natural map $\varepsilon\colon \tau_{\geq 0}M\to M$ factors through the completion unit $\eta\colon\tau_{\geq 0}M\to L_B (\tau_{\geq 0}M)$:
+% https://q.uiver.app/#q=WzAsMyxbMCwwLCJcXHRhdV97XFxnZXEgMH1NIl0sWzIsMCwiTS4iXSxbMSwxLCJMX0JcXHRhdV97XFxnZXEgMH1NIl0sWzAsMSwiXFx2YXJlcHNpbG9uIl0sWzAsMiwiXFxldGEiLDJdLFsyLDEsIlxcZ2FtbWEiLDIseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XV0=
 \[\begin{tikzcd}[ampersand replacement=\&]
-	{A^\triangleright} \& A \\
-	{B^\triangleright} \& {B^\triangleright_{/A}.}
-	\arrow[from=1-1, to=1-2]
-	\arrow["{\varphi}"', from=1-1, to=2-1]
-	\arrow["\overline{\varphi}", from=1-2, to=2-2]
-	\arrow[from=2-1, to=2-2]
+	{\tau_{\geq 0}M} \&\& {M.} \\
+	\& {L_B(\tau_{\geq 0}M)}
+	\arrow["\varepsilon", from=1-1, to=1-3]
+	\arrow["\eta"', from=1-1, to=2-2]
+	\arrow["\omega"', dashed, from=2-2, to=1-3]
 \end{tikzcd}\]
-The functor $U$ maps $\overline{\varphi}\colon A\to B^\triangleright_{/A}$ to $\varphi$, so it suffices to prove that $\overline{\varphi}$ is a $U$-cocartesian morphism.
 
-For any $\lambda$-light pre-analytic ring $C$, the universal property of the pushout gives a cartesian square
-% https://q.uiver.app/#q=WzAsNCxbMSwxLCJcXG9wZXJhdG9ybmFtZXtNYXB9X3tcXG1hdGhzZntQQW5SaW5nfX0oQV5cXHRyaWFuZ2xlcmlnaHQsQykuIl0sWzAsMSwiXFxvcGVyYXRvcm5hbWV7TWFwfV97XFxtYXRoc2Z7UEFuUmluZ319KEJeXFx0cmlhbmdsZXJpZ2h0LEMpIl0sWzEsMCwiXFxvcGVyYXRvcm5hbWV7TWFwfV97XFxtYXRoc2Z7UEFuUmluZ319KEEsQykiXSxbMCwwLCJcXG9wZXJhdG9ybmFtZXtNYXB9X3tcXG1hdGhzZntQQW5SaW5nfX0oQl5cXHRyaWFuZ2xlcmlnaHQvQSxDKSJdLFsyLDBdLFsxLDBdLFszLDFdLFszLDJdXQ==
+On the other hand, by Definition~\ref{def panring}.(iii), the object $L_B (\tau_{\geq 0}M)$ is connective and so the induced map $\omega\colon L_B(\tau_{\geq 0}M)\to M$ factors through $\varepsilon$:
+% https://q.uiver.app/#q=WzAsMyxbMSwxLCJcXHRhdV97XFxnZXEgMH1NIl0sWzIsMCwiTS4iXSxbMCwwLCJMX0JcXHRhdV97XFxnZXEgMH1NIl0sWzAsMSwiXFx2YXJlcHNpbG9uIiwyXSxbMiwxLCJcXG9tZWdhIl0sWzIsMCwiXFxkZWx0YSIsMix7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRhc2hlZCJ9fX1dXQ==
 \[\begin{tikzcd}[ampersand replacement=\&]
-	{\operatorname{Map}_{\mathsf{PAnRing}_\lambda}(B^\triangleright_{/A},C)} \& {\operatorname{Map}_{\mathsf{PAnRing}_\lambda}(A,C)} \\
-	{\operatorname{Map}_{\mathsf{PAnRing}_\lambda}(B^\triangleright,C)} \& {\operatorname{Map}_{\mathsf{PAnRing}_\lambda}(A^\triangleright,C).}
-	\arrow[from=1-1, to=1-2]
-	\arrow[from=1-1, to=2-1]
-	\arrow[from=1-2, to=2-2]
-	\arrow[from=2-1, to=2-2]
+	{L_B(\tau_{\geq 0}M)} \&\& {M.} \\
+	\& {\tau_{\geq 0}M}
+	\arrow["\omega", from=1-1, to=1-3]
+	\arrow["\delta"', dashed, from=1-1, to=2-2]
+	\arrow["\varepsilon"', from=2-2, to=1-3]
 \end{tikzcd}\]
-By \cite[Lem.~4.1.5]{camargo2026notessolidgeometry}, we have
-\[\operatorname{Map}_{\mathsf{PAnRing}_\lambda}(A^\triangleright,C)\simeq \operatorname{Map}_{\mathsf{Cond}_\lambda(\mathsf{Ring})}(A^\triangleright,C^\triangleright),\]
-and similarly for $B^\triangleright$. Hence, the square above identifies with the cartesian square
-% https://q.uiver.app/#q=WzAsNCxbMSwxLCJcXG9wZXJhdG9ybmFtZXtNYXB9X3tcXG1hdGhzZntDb25kfV9cXGxhbWJkYShcXG1hdGhzZntSaW5nfSl9KEFeXFx0cmlhbmdsZXJpZ2h0LEMpLCJdLFswLDEsIlxcb3BlcmF0b3JuYW1le01hcH1fe1xcbWF0aHNme0NvbmR9X1xcbGFtYmRhKFxcbWF0aHNme1Jpbmd9KX0oQl5cXHRyaWFuZ2xlcmlnaHQsQykiXSxbMSwwLCJcXG9wZXJhdG9ybmFtZXtNYXB9X3tcXG1hdGhzZntQQW5SaW5nfX0oQSxDKSJdLFswLDAsIlxcb3BlcmF0b3JuYW1le01hcH1fe1xcbWF0aHNme1BBblJpbmd9fShCXlxcdHJpYW5nbGVyaWdodC9BLEMpIl0sWzIsMF0sWzEsMF0sWzMsMV0sWzMsMl1d
-\[\begin{tikzcd}[ampersand replacement=\&]
-	{\operatorname{Map}_{\mathsf{PAnRing}_\lambda}(B^\triangleright_{/A},C)} \& {\operatorname{Map}_{\mathsf{PAnRing}_\lambda}(A,C)} \\
-	{\operatorname{Map}_{\mathsf{Cond}_\lambda(\mathsf{Ring})}(B^\triangleright,C)} \& {\operatorname{Map}_{\mathsf{Cond}_\lambda(\mathsf{Ring})}(A^\triangleright,C),}
-	\arrow[from=1-1, to=1-2]
-	\arrow[from=1-1, to=2-1]
-	\arrow[from=1-2, to=2-2]
-	\arrow[from=2-1, to=2-2]
-\end{tikzcd}\]
-which proves that $\overline{\varphi}$ is $U$-cocartesian and completes the proof.
+The composite $\delta\circ \eta\colon \tau_{\geq 0}M\to \tau_{\geq 0}M$ is homotopic to the identity; exhibiting $\tau_{\geq 0}M$ as a retract of $L_B(\tau_{\geq 0}M)$. It follows that $\tau_{\geq 0}M$ lies in $\mathsf{D}(B)$ as $\mathsf{D}(B)$ is closed under colimits, and hence retracts by \cite[Tags \href{https://kerodon.net/tag/040N}{040N} and \href{https://kerodon.net/tag/040N}{041S}]{kerodon}.
 
-\textsc{Step III: The functor $\Psi_\lambda$ preserves cocartesian morphisms.} Running the preceding argument in reverse, we see that a morphism $A\to B$ in $\mathsf{PAnRing}_\lambda$ (resp.~in $\mathsf{PAnRing}^\mathrm{cn}_\lambda$) is $U$-cocartesian (resp.~$U^\mathrm{cn}$-cocartesian) if and only if the diagram
-% https://q.uiver.app/#q=WzAsNCxbMCwwLCJBXlxcdHJpYW5nbGVyaWdodCJdLFsxLDAsIkJeXFx0cmlhbmdsZXJpZ2h0Il0sWzAsMSwiQSJdLFsxLDEsIkIiXSxbMCwyXSxbMCwxXSxbMiwzXSxbMSwzXV0=
+We deduce that $\mathsf{D}(B)\cap\mathsf{D}(B^{\tri})_{\geq0}$ is closed under small limits and small colimits in $\mathsf{D}(B^{\tri})_{\geq0}$. Indeed, colimits in $\mathsf{D}(B^{\tri})_{\geq0}$ are computed in $\mathsf{D}(B^{\tri})$ and limits in $\mathsf{D}(B^{\tri})_{\geq0}$ are computed as $\tau_{\geq0}$ of limits computed in $\mathsf{D}(B^{\tri})$. This shows condition (i) of Definition~\ref{def connective panring}. Condition (ii) follows by applying $\tau_{\geq0}$ to condition (ii) of Definition~\ref{def panring}. 
+
+\textsc{Step III: The composite $\Xi_{\lambda}\circ\Psi_{\lambda}$ is naturally isomorphic to the identity.}
+Let $(A^{\tri},\mathsf{D}(A)_{\geq0})$ be an object of $\mathsf{PAnRing}_{\lambda}^{\mathrm{cn}}$ and denote by $\iota_A\colon \mathsf{D}(A)_{\geq0}\hookrightarrow\mathsf{D}(A^{\tri})_{\geq0}$ the natural inclusion. By Step I, the category $\mathsf{D}(A)_{\geq0}$ is Grothendieck prestable. Since $\iota_A$ preserves finite limits and small colimits, it follows from \cite[Props.~C.3.1.1 \& C.3.2.1]{lurie2018spectral} that the functor $\iota_A\otimes\mathsf{Sp}$ is $t$-exact. Being fully faithful, it also detects connective objects \cite[Lem.~6.1.2.(c)]{perverse-stacks}. Thus, identifying $\mathsf{D}(A)_{\geq0}\otimes\mathsf{Sp}$ with its essential image under $\iota_A\otimes\mathsf{Sp}$, we obtain $(\mathsf{D}(A)_{\geq0}\otimes\mathsf{Sp})\cap\mathsf{D}(A^{\tri})_{\geq0}=\mathsf{D}(A)_{\geq0}$. In other words, we have
+\[\Xi_{\lambda}\mleft(\Psi_{\lambda}(A^{\tri},\mathsf{D}(A)_{\geq0})\mright)=(A^{\tri},\mathsf{D}(A)_{\geq0}).\]
+
+To prove that the equality above is natural on $(A^{\tri},\mathsf{D}(A)_{\geq0})$, note that $\Xi_{\lambda}\circ\Psi_{\lambda}$ is a functor over $\mathsf{Cond}_{\lambda}(\mathsf{Ring})$; hence it suffices to show that the forgetful functor $\mathsf{PAnRing}_\lambda^\mathrm{cn}\to \mathsf{Cond}_{\lambda}(\mathsf{Ring})$ is faithful. This follows by an application of \cite[Lem.~A.6]{ramziyoneda} to the commutative square
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXG9wZXJhdG9ybmFtZXtza31fMCBcXG1hdGhzZntQQW5SaW5nfV9cXGxhbWJkYV5cXG1hdGhybXtjbn0iXSxbMCwxLCJcXG1hdGhzZntQQW5SaW5nfV9cXGxhbWJkYV5cXG1hdGhybXtjbn0iXSxbMSwwLCJcXG1hdGhzZntQQW5SaW5nfV9cXGxhbWJkYV5cXG1hdGhybXtjbn0iXSxbMSwxLCJcXG1hdGhzZntDb25kfV9cXGxhbWJkYShcXG1hdGhzZntSaW5nfSkiXSxbMiwzXSxbMSwzXSxbMCwxXSxbMCwyXV0=
 \[\begin{tikzcd}[ampersand replacement=\&]
-	{A^\triangleright} \& {B^\triangleright} \\
-	A \& B
+	{\operatorname{sk}_0 \mathsf{PAnRing}_\lambda^\mathrm{cn}} \& {\mathsf{PAnRing}_\lambda^\mathrm{cn}} \\
+	{\mathsf{PAnRing}_\lambda^\mathrm{cn}} \& {\mathsf{Cond}_\lambda(\mathsf{Ring}).}
 	\arrow[from=1-1, to=1-2]
 	\arrow[from=1-1, to=2-1]
 	\arrow[from=1-2, to=2-2]
 	\arrow[from=2-1, to=2-2]
 \end{tikzcd}\]
-is a pushout, or equivalently, if and only if $B$ carries the pre-analytic ring structure on $B^\triangleright$ induced from $A$.
+Indeed, Ramzi's result says that the anima of diagonal fillers is contractible when nonempty and the argument above shows that both the identity functor and $\Xi_{\lambda}\circ\Psi_{\lambda}$ are such fillers.
 
-It therefore remains to show that $\Psi_\lambda$ preserves induced pre-analytic ring structures. Let $A=(A^\triangleright,\mathsf{D}(A)_{\geq 0})$ be an object of $\mathsf{PAnRing}^\mathrm{cn}_\lambda$ and let $\varphi\colon A^\triangleright\to B^\triangleright$ be a morphism of $\lambda$-light condensed rings. By \cite[Lem.~4.1.9]{camargo2026notessolidgeometry}, the pushout $B^\triangleright_{A/}$ defining the induced pre-analytic ring structure exists, and its connective derived category admits the explicit description
-\[\mathsf{D}(B^\triangleright_{A/})_{\geq 0}\simeq \{ M\in \mathsf{D}(B^\triangleright)_{\geq 0} \mid \varphi_*M\in \mathsf{D}(A)_{\geq 0}\}.\]
-Thus, it suffices to verify that the stabilization $\mathsf{D}(B^\triangleright_{A/})_{\geq 0}\otimes\mathsf{Sp}$ admits the analogous description in terms of $\mathsf{D}(B^\triangleright)\simeq \mathsf{D}(B^\triangleright)_{\geq0}\otimes \mathsf{Sp}$ and $\mathsf{D}(A)_{\geq0}\otimes \mathsf{Sp}$.
+Finally, we check that the forgetful functor $\mathsf{PAnRing}_\lambda^\mathrm{cn}\to \mathsf{Cond}_{\lambda}(\mathsf{Ring})$ is faithful. Given objects $(B^{\tri},\mathsf{D}(B)_{\geq0})$, $(C^{\tri},\mathsf{D}(C)_{\geq0})$ in $\mathsf{PAnRing}^{\mathrm{cn}}_{\lambda}$ and a morphism $\varphi\colon B^{\tri}\to C^{\tri}$ of $\lambda$-light condensed rings, the fiber of
+\[\operatorname{Map}_{\mathsf{PAnRing}_{\lambda}^{\mathrm{cn}}}\mleft((B^{\tri},\mathsf{D}(B)_{\geq0}),(C^{\tri},\mathsf{D}(C)_{\geq0})\mright)\to\operatorname{Map}_{\mathsf{Cond}_{\lambda}(\mathsf{Ring})}(B^{\tri},C^{\tri})\]
+is either contractible (if $\varphi_*$ carries $\mathsf{D}(C)_{\geq 0}$ into $\mathsf{D}(B)_{\geq 0}$) or empty. We then deduce that $\mathsf{PAnRing}_\lambda^\mathrm{cn}\to \mathsf{Cond}_{\lambda}(\mathsf{Ring})$ is faithful from \cite[Tags~\href{https://kerodon.net/tag/06SF}{06SF} and \href{https://kerodon.net/tag/056B}{056B}]{kerodon}.
 
-By \cite[Prop.~4.1.8]{camargo2026notessolidgeometry}, an object $M\in\mathsf{D}(B^\triangleright)\simeq\mathsf{D}(B^\triangleright)_{\geq 0}\otimes\mathsf{Sp}$ belongs to $\mathsf{D}(B^\triangleright_{A/})_{\geq 0}\otimes\mathsf{Sp}$ if and only if $\pi_i(M)$ does for every $i\in\mathbb{Z}$. Since $\pi_i(M)$ is static, this is equivalent to requiring that $\pi_i(M)$ belong to $\mathsf{D}(B^\triangleright_{A/})_{\geq 0}$ for every $i\in\mathbb{Z}$. By the description above, the latter condition amounts to
-\[\varphi_*\pi_i(M)\in\mathsf{D}(A)_{\geq 0}\qquad\text{for all }i\in\mathbb{Z}.\]
-Since restriction of scalars is $t$-exact, we have $\varphi_*\pi_i(M)\simeq\pi_i(\varphi_*M)$. A second application of \cite[Prop.~4.1.8]{camargo2026notessolidgeometry} therefore shows that the condition above is equivalent to
-\[\varphi_*M\in\mathsf{D}(A)_{\geq 0}\otimes\mathsf{Sp}.\]
-This gives the desired description of the induced pre-analytic ring structure.
+\textsc{Step IV: The composite $\Psi_{\lambda}\circ\Xi_{\lambda}$ is naturally isomorphic to the identity.} Let $(B^\triangleright,\mathsf{D}(B))$ be an object of $\mathsf{PAnRing}_\lambda$. As in Step II, the full subcategory $\mathsf{D}(B)\subseteq \mathsf{D}(B^\triangleright)$ is stable under the truncation functor $\tau_{\geq 0}$; hence stable under all truncation functors. It follows that $\mathsf{D}(B)$ inherits a right complete $t$-structure with connective part $\mathsf{D}(B)_{\geq 0}=\mathsf{D}(B)\cap \mathsf{D}(B^\triangleright)_{\geq 0}$ and the inclusion $\mathsf{D}(B)\hookrightarrow\mathsf{D}(B^{\tri})$ restricts to $\iota_{B}$ on connective objects. We conclude that $\mathsf{D}(B)\simeq\mathsf{D}(B)_{\geq 0}\otimes \mathsf{Sp}$, or that
+\[\Psi_\lambda\mleft(\Xi_\lambda(B^\triangleright,\mathsf{D}(B))\mright)\simeq(B^\triangleright,\mathsf{D}(B)).\]
 
-\textsc{Step IV: $\Psi_\lambda$ is an equivalence on fibers.} We have now established the hypotheses of \cite[Tag~\href{https://kerodon.net/tag/028B}{028B}]{kerodon}, so it remains to show that $\Psi_\lambda$ induces an equivalence on each fiber. For a $\lambda$-light condensed ring $A^\triangleright$, the fiber of $U$ over $A^\triangleright$ is the partially ordered set of pre-analytic ring structures on $A^\triangleright$, ordered by reverse inclusion, and similarly for $U^\mathrm{cn}$. The required equivalence is then a direct consequence of \cite[Thm.~4.4.1]{camargo2026notessolidgeometry}.
+The same reasoning as in Step III then allows us to deduce that this isomorphism is natural in $(B^\triangleright,\mathsf{D}(B))$. In other words, the functor $\Psi_{\lambda}\circ\Xi_{\lambda}$ is naturally isomorphic to the identity, finishing the proof.
 \end{proof}
 
 Since presentability is not preserved under passage to opposite categories, it will be convenient to reformulate the definition of $\mathsf{PAnRing}_\lambda^\mathrm{cn}$ in terms of the covariant functor
@@ -170,10 +181,10 @@ Since presentability is not preserved under passage to opposite categories, it w
 rather than its contravariant counterpart.
 
 \begin{lemma}\label{contractability of fibers}
-Let $\varphi\colon A^\triangleright\to B^\triangleright$ be a morphism of $\lambda$-light condensed rings, and consider full subcategories $\mathsf{D}(A)_{\geq0}\subseteq \mathsf{D}(A^\triangleright)_{\geq0}$ and $\mathsf{D}(B)_{\geq0}\subseteq \mathsf{D}(B^\triangleright)_{\geq0}$ closed under small limits and colimits. We retain the notation of Definition~\ref{def connective panring}, but do not assume condition (ii) therein. The following conditions are equivalent:
+Let $\mathsf{W}\colonequals\mathsf{Cond}_\lambda(\mathsf{Ab})$, let $A$ and $B$ be objects of $\mathsf{PAnRing}_\lambda^\mathrm{cn}$, and let $\varphi\colon A^\triangleright\to B^\triangleright$ be a morphism of $\lambda$-light condensed rings. The following conditions are equivalent:
     \begin{enumerate}[label=(\alph*)]
         \item The restriction-of-scalars $\varphi_*\colon\mathsf{D}(B^\triangleright)_{\geq0} \to\mathsf{D}(A^\triangleright)_{\geq0}$ sends $\mathsf{D}(B)_{\geq0}$ into $\mathsf{D}(A)_{\geq0}$;
-        \item There exists a functor $\overline{\varphi}^*\colon \mathsf{D}(A)_{\geq0}\to \mathsf{D}(B)_{\geq0}$ and a natural isomorphism
+        \item There exists a morphism $\overline{\varphi}^*\colon \mathsf{D}(A)_{\geq0}\to \mathsf{D}(B)_{\geq0}$ in $\mathsf{CAlg}(\mathsf{Pr}^\mathsf{L}_{\aleph_1})_{\mathsf{W}/}$ and a natural isomorphism
         \[\alpha_\varphi\colon \bigl(-\otimes_{B^\triangleright}B\bigr)\circ\varphi^*\to \overline{\varphi}^*\circ \bigl(-\otimes_{A^\triangleright}A\bigr)\]
         witnessing the commutativity of the diagram
         % https://q.uiver.app/#q=WzAsNCxbMCwwLCJcXG1hdGhzZntEfShBXlxcdHJpYW5nbGVyaWdodClfe1xcZ2VxMH0iXSxbMCwxLCJcXG1hdGhzZntEfShCXlxcdHJpYW5nbGVyaWdodClfe1xcZ2VxMH0iXSxbMiwwLCJcXG1hdGhzZntEfShBKV97XFxnZXEwfSJdLFsyLDEsIlxcbWF0aHNme0R9KEIpX3tcXGdlcTB9LiJdLFswLDEsIlxcdmFycGhpXioiLDJdLFsxLDMsIi1cXG90aW1lc197Ql5cXHRyaWFuZ2xlcmlnaHR9QiJdLFsyLDMsIlxcb3ZlcmxpbmV7XFx2YXJwaGl9XioiLDAseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XSxbMCwyLCItXFxvdGltZXNfe0FeXFx0cmlhbmdsZXJpZ2h0fUEiXV0=
@@ -202,16 +213,24 @@ As a result, the functors $\bigl(-\otimes_{B^\triangleright}B\bigr)\circ\varphi^
 \[\varphi_{*}\circ \iota_B\simeq \iota_A\circ \overline{\varphi}_{*},\]
 and so they are naturally isomorphic.
 
-Conversely, assume (b). Precomposing $\alpha_\varphi$ with $\iota_A$ and using that $\iota_A$ is fully faithful, we obtain a natural equivalence
-\[\overline{\varphi}^*\simeq\overline{\varphi}^*\circ \bigl(-\otimes_{A^\triangleright}A\bigr)\circ\iota_A\simeq\bigl(-\otimes_{B^\triangleright}B\bigr)\circ\varphi^*\circ\iota_A.\]
-Since $\iota_A$ preserves small colimits and the other two functors on the right are left adjoints, $\overline{\varphi}^*$ preserves small colimits; hence admits a right adjoint $\overline{\varphi}_*$. Taking right adjoints in $\alpha_\varphi$ yields a natural equivalence
+We now show that $\overline{\varphi}^*$ inherits from $\varphi^*$ the structure of a morphism in $\mathsf{CAlg}(\mathsf{Pr}^\mathsf{L}_{\aleph_1})_{\mathsf{W}/}$ constructed in Proposition~\ref{D is a map in Pr_k}. First, the preceding paragraph shows that $\overline{\varphi}^*$ is a left adjoint. Since $\varphi_*$ preserves $\aleph_1$-filtered colimits, and colimits in $\mathsf{D}(A)_{\geq 0}$ are computed in $\mathsf{D}(A^\triangleright)_{\geq 0}$, it follows from $\iota_A\circ \overline{\varphi}_{*}\simeq \varphi_{*}\circ \iota_B$ that $\overline{\varphi}_*$ also preserves $\aleph_1$-filtered colimits. Consequently, $\overline{\varphi}^*$ preserves $\aleph_1$-compact objects and is therefore a morphism in $\mathsf{Pr}^\mathsf{L}_{\aleph_1}$.
+
+Next, since both $\varphi^*$ and $-\otimes_{B^\triangleright}B$ are symmetric monoidal, so is their composition. The equivalence
+\[\overline{\varphi}^*\circ \bigl(-\otimes_{A^\triangleright}A\bigr)\simeq \bigl(-\otimes_{B^\triangleright}B\bigr)\circ\varphi^*,\]
+together with \cite[Prop.~4.1.7.4]{higheralgebra} and \cite[Lem.~7.5]{reflectionprinciple}, then allows us to equip $\overline{\varphi}^*$ with a symmetric monoidal structure induced by that of $\varphi^*$.
+
+Lastly, compatibility with the structure maps from $\mathsf{W}$ follows directly from their definitions. Indeed, these maps are the compositions
+\[\mathsf{W}\to \mathsf{D}(A^\triangleright)_{\geq 0}\xrightarrow{\ -\otimes_{A^\triangleright}A\ }\mathsf{D}(A)_{\geq 0} \quad\text{and}\quad \mathsf{W}\to \mathsf{D}(B^\triangleright)_{\geq 0}\xrightarrow{\ -\otimes_{B^\triangleright}B\ }\mathsf{D}(B)_{\geq 0},\]
+and the required compatibility follows from the corresponding property of $\varphi^*$ and the equivalence above. Thus $\overline{\varphi}^*$ is a morphism in $\mathsf{CAlg}(\mathsf{Pr}^\mathsf{L}_{\aleph_1})_{\mathsf{W}/}$, as claimed.
+
+Conversely, assume (b) and let $\overline{\varphi}_*$ be the right adjoint of $\overline{\varphi}^*$. Taking right adjoints in $\alpha_\varphi$ yields a natural equivalence
 \[\varphi_*\circ\iota_B\simeq\iota_A\circ\overline{\varphi}_*,\]
 showing that $\varphi_*$ sends $\mathsf{D}(B)_{\geq0}$ into $\mathsf{D}(A)_{\geq0}$, as required.
 
-Finally, since the completion functor $-\otimes_{A^\triangleright}A\colon \mathsf{D}(A^\triangleright)_{\geq 0}\to \mathsf{D}(A)_{\geq 0}$ is a localization, it induces a fully faithful functor
-\[\mathsf{Fun}\mleft(\mathsf{D}(A)_{\geq 0},\mathsf{D}(B)_{\geq 0}\mright)\xhookrightarrow{\hspace{0.8em} -\circ \bigl(-\otimes_{A^\triangleright}A\bigr)\hspace{0.8em} }\mathsf{Fun}\mleft(\mathsf{D}(A^\triangleright)_{\geq 0},\mathsf{D}(B)_{\geq 0}\mright).\]
-The induced functor on cores is still fully faithful \cite[Tag~\href{https://kerodon.net/tag/01JP}{01JP}]{kerodon}, and the anima of pairs $(\overline{\varphi}^*,\alpha_\varphi)$ is its fiber over $\bigl(-\otimes_{B^\triangleright}B\bigr)\circ\varphi^*$. It follows that this anima is either empty or contractible \cite[Tags~\href{https://kerodon.net/tag/06SF}{06SF}
-and \href{https://kerodon.net/tag/056B}{056B}]{kerodon}; the latter happening precisely when the equivalent conditions are satisfied.
+Finally, by \cite[Prop.~4.1.7.4]{higheralgebra}, composition with the symmetric monoidal localization $-\otimes_{A^{\tri}}A\colon\mathsf{D}(A^{\tri})_{\geq0}\to\mathsf{D}(A)_{\geq0}$ induces a fully faithful functor 
+\[\mathsf{Fun}^{\otimes}\mleft(\mathsf{D}(A)_{\geq 0},\mathsf{D}(B)_{\geq 0}\mright)\xhookrightarrow{\hspace{0.8em} -\circ \bigl(-\otimes_{A^\triangleright}A\bigr)\hspace{0.8em} }\mathsf{Fun}^{\otimes}\mleft(\mathsf{D}(A^\triangleright)_{\geq 0},\mathsf{D}(B)_{\geq 0}\mright).\]
+The induced functor on cores remains fully faithful \cite[Tag~\href{https://kerodon.net/tag/01JP}{01JP}]{kerodon}. All categories at hand lie in $\mathsf{CAlg}(\mathsf{Pr}^{\mathsf{L}}_{\aleph_{1}})_{\mathsf{W}/}$ so we can further restrict to the components that lie in $\mathsf{CAlg}(\mathsf{Pr}^{\mathsf{L}}_{\aleph_{1}})_{\mathsf{W}/}$ whose fibers are empty or contractible \cite[Tags~\href{https://kerodon.net/tag/06SF}{06SF}
+and \href{https://kerodon.net/tag/056B}{056B}]{kerodon}. So the fiber over $(-\otimes_{B^{\tri}}B)\circ\varphi^{*}$ is the anima of pairs $(\overline{\varphi}^{*},\alpha_{\varphi})$ as in (b), which is therefore contractible when the equivalent conditions hold and empty otherwise. 
 \end{proof}
 
 The following lemma makes precise, with the size bounds needed here, the connective pullback description outlined in \cite[\S2.1.1.9]{Kipp}.
@@ -230,12 +249,12 @@ is an isofibration by \cite[Tags~\href{https://kerodon.net/tag/01EX}{01EX} and \
 belonging to $\overline{\mathsf{Loc}}^{\otimes}_{\aleph_{1}}(\mathsf{W})$. In particular, it folows from Definition~\ref{def connective panring} -- rephrasing condition (ii) therein via \cite[Lem.~7.5]{reflectionprinciple} -- that $(A^\triangleright,\mathsf{D}(A)_{\geq 0})$ is an object of $\mathsf{PAnRing}^\mathrm{cn}_\lambda$.
 
 The universal property of fiber products yields a functor $\mathsf{Q}^\mathrm{cn}_\lambda\to\mathsf{P}^\mathrm{cn}_\lambda$, induced by the canonical projection $\mathsf{Q}^\mathrm{cn}_\lambda\to\mathsf{Cond}_\lambda(\mathsf{Ring})$ and the composite
-\[\overline{\mathsf{Loc}}^{\otimes}_{\kappa}(\mathsf{W})\to\mathsf{Fun}(\Delta^{1},\mathsf{Pr}^{\mathsf{L}}_{\kappa})\simeq\mathsf{Fun}(\Delta^{1},\mathsf{Pr}^{\mathsf{R}}_{\kappa})^{\mathrm{op}}\to\mathsf{Fun}(\Delta^{1},\widehat{\mathsf{Cat}})^{\mathrm{op}},\]
+\[\overline{\mathsf{Loc}}^{\otimes}_{\aleph_{1}}(\mathsf{W})\to\mathsf{Fun}(\Delta^{1},\mathsf{Pr}^{\mathsf{L}}_{\aleph_{1}})\simeq\mathsf{Fun}(\Delta^{1},\mathsf{Pr}^{\mathsf{R}}_{\aleph_{1}})^{\mathrm{op}}\to\mathsf{Fun}(\Delta^{1},\widehat{\mathsf{Cat}})^{\mathrm{op}},\]
 whose essential image is contained in $\mathsf{FF}^{\mathrm{op}}$. As above, the resulting functor takes values in $\mathsf{PAnRing}^\mathrm{cn}_\lambda$ and thus induces a functor
 \[\Phi_\lambda\colon\mathsf{Q}^\mathrm{cn}_\lambda\to\mathsf{PAnRing}^\mathrm{cn}_\lambda,\]
 which we claim is an equivalence.
 
-To prove that $\Phi_\lambda$ is essentially surjective, let $(A^\triangleright,\mathsf{D}(A)_{\geq 0})$ be an object of $\mathsf{PAnRing}^\mathrm{cn}_\lambda$. As explained in the first step of the proof of Lemma~\ref{preanalytic rings are determined by connective halves}, the completion functor $-\otimes_{A^\triangleright}A$ equips $\mathsf{D}(A)_{\geq 0}$ with a symmetric monoidal structure making
+To prove that $\Phi_\lambda$ is essentially surjective, let $(A^\triangleright,\mathsf{D}(A)_{\geq 0})$ be an object of $\mathsf{PAnRing}^\mathrm{cn}_\lambda$. By Proposition~\ref{enhanced reflection theorem}, the completion functor $-\otimes_{A^\triangleright}A$ equips $\mathsf{D}(A)_{\geq 0}$ with a symmetric monoidal structure making
 \[-\otimes_{A^\triangleright}A\colon\mathsf{D}(A^\triangleright)_{\geq 0}\to\mathsf{D}(A)_{\geq 0}\]
 a morphism in $\mathsf{CAlg}(\mathsf{Pr}^\mathsf{L}_{\aleph_1})$. Equipping $\mathsf{D}(A)_{\geq 0}$ with the induced symmetric monoidal functor from $\mathsf{W}$, we obtain an object $(A^\triangleright,-\otimes_{A^\triangleright}A)$ of $\mathsf{Q}^\mathrm{cn}_\lambda$ satisfying
 \[\Phi_\lambda(A^\triangleright,-\otimes_{A^\triangleright}A)\simeq (A^\triangleright,\mathsf{D}(A)_{\geq 0}).\]
@@ -271,30 +290,70 @@ A convenient feature of presentable categories is that they are automatically co
    The category $\mathsf{PAnRing}_\lambda$ is complete. 
 \end{corollary}
 
-In Clausen--Scholze's theory of analytic geometry, one typically works with \emph{analytic rings}, namely pre-analytic rings $A$ satisfying $A^\triangleright\in\mathsf{D}(A)$. In the light setting, where $\lambda=\aleph_1$, pre-analytic rings enjoy an additional important property: for every prime $p$, the Frobenius morphism
-\[\phi_p\colon A^\triangleright\to A^\triangleright/p\]
-underlies a morphism of pre-analytic rings $A\to A/p$, where $A/p$ carries the pre-analytic ring structure induced by $A$ \cite[Thm.~4.3.2]{camargo2026notessolidgeometry}. As it is unclear whether this property extends to arbitrary $\lambda$, we henceforth restrict to the light setting and suppress $\lambda$ from the notation.
+In Clausen--Scholze's theory of analytic geometry, one typically works with \emph{analytic rings}, namely pre-analytic rings $A$ for which $A^\triangleright$ is complete, in the sense that $A^\triangleright\in\mathsf{D}(A)$.
 
-\begin{definition}
-Let $A$ be a light pre-analytic ring. We say that $A$ is an \emph{analytic ring} if the object $A^\triangleright$ of $\mathsf{D}(A^\triangleright)$ belongs to the full subcategory $\mathsf{D}(A)$. We denote by $\mathsf{AnRing}\subseteq\mathsf{PAnRing}$ the full subcategory spanned by the analytic rings.
+\begin{definition}\label{def anring}
+Let $A$ be a $\lambda$-light pre-analytic ring. We say that $A$ is an \emph{analytic ring} if the object $A^\triangleright$ of $\mathsf{D}(A^\triangleright)$ belongs to the full subcategory $\mathsf{D}(A)$. We denote by $\mathsf{AnRing}_\lambda\subseteq\mathsf{PAnRing}_\lambda$ the full subcategory spanned by the analytic rings.
 \end{definition}
 
-We are now in a position to state the main application of the machinery developed in Sections~\ref{sec2} and \ref{sec3}. As noted in the introduction, the following theorem was announced in \cite[Lecture~15]{ClausenScholzeAnalyticStacks} without proof and raised as an open point in \cite[\S1.2, Footnote~2]{camargo2026notessolidgeometry}.
+We now turn to the main application of the machinery developed in Sections~\ref{sec2} and~\ref{sec3}. As mentioned in the introduction, the presentability of the category of analytic rings was asserted in \cite[Lecture~15]{ClausenScholzeAnalyticStacks} without proof and subsequently raised as an open point in \cite[\S1.2, Footnote~2]{camargo2026notessolidgeometry}. Moreover, our result holds for arbitrary $\lambda$, going beyond the light setting considered in \cite{ClausenScholzeAnalyticStacks}.
 
 \begin{theorem}\label{AnRing is presentable}
-    The category $\mathsf{AnRing}$ is $\mu$-presentable, for $\mu=(2^{\aleph_0})^+$.
+    The category $\mathsf{AnRing}_\lambda$ is $\mu$-presentable, for $\mu=((2^{<\lambda})^{\aleph_0})^+$.
 \end{theorem}
 
+Our first step toward proving this theorem is to establish the existence of a left adjoint to the inclusion of analytic rings into pre-analytic rings. In the light setting, where $\lambda=\aleph_1$, a key property of analytic rings is that, for every prime $p$, the Frobenius morphism
+\[\phi_p\colon A^\triangleright\to A^\triangleright/p\]
+underlies a morphism of analytic rings $A\to A/p$, where $A/p$ carries the analytic ring structure induced by $A$ \cite[Thm.~4.3.2]{camargo2026notessolidgeometry}.
+
+Using this property, Clausen and Scholze proved that the inclusion
+\[\mathsf{AnRing}_{\aleph_1}\hookrightarrow\mathsf{PAnRing}_{\aleph_1}\]
+admits a left adjoint, sending a pre-analytic ring $A$ to the analytic ring $A^=\colonequals (A^{=,\triangleright},\mathsf{D}(A))$, where $A^{=,\triangleright}$ is the symmetric monoidal unit of $\mathsf{D}(A)$, equipped with its natural animated ring structure \cite[Thm.~4.1.13 and Cor.~4.2.7]{camargo2026notessolidgeometry}.
+
+For arbitrary $\lambda$, it is not known whether the same compatibility with Frobenius holds. Nevertheless, we can establish the existence of a left adjoint without relying on this property, although our argument does not yield an analogous explicit description.
+
+\begin{proposition}\label{completion functor}
+    The natural inclusion $\mathsf{AnRing}_\lambda\hookrightarrow\mathsf{PAnRing}_\lambda$ admits a left adjoint.
+\end{proposition}
+
 \begin{proof}
-According to \cite[Thm.~4.1.13 and Cor.~4.2.7]{camargo2026notessolidgeometry}, the natural inclusion
-\[\mathsf{AnRing}\hookrightarrow\mathsf{PAnRing}\]
-admits a left adjoint. It follows from Corollary~\ref{PAnRing is complete} and \cite[Tag~\href{https://kerodon.net/tag/04JX}{04JX}]{kerodon} that $\mathsf{AnRing}$ is complete and that the inclusion preserves and reflects small limits. By \cite[Cor.~4.1.12]{camargo2026notessolidgeometry}, we also have that the category $\mathsf{AnRing}$ is stable under sifted, hence filtered, colimits in $\mathsf{PAnRing}$. The desired result then follows from Theorem~\ref{PAnRing is presentable} and Proposition~\ref{enhanced reflection theorem}.
+In analogy with Definition~\ref{def anring}, let $\mathsf{AnRing}_\lambda^\mathrm{cn}$ denote the full subcategory of $\mathsf{PAnRing}_\lambda^\mathrm{cn}$ spanned by pairs $A=(A^\triangleright,\mathsf{D}(A)_{\geq 0})$ satisfying $A^\triangleright\in\mathsf{D}(A)_{\geq 0}$. By Lemma~\ref{preanalytic rings are determined by connective halves}, the functor $\Psi_\lambda\colon \mathsf{PAnRing}_\lambda^{\mathrm{cn}}\to\mathsf{PAnRing}_\lambda$ restricts to an equivalence $\mathsf{AnRing}_\lambda^\mathrm{cn}\simeq\mathsf{AnRing}_\lambda$. It therefore suffices to show that the inclusion $\mathsf{AnRing}^\mathrm{cn}_\lambda\hookrightarrow\mathsf{PAnRing}^\mathrm{cn}_\lambda$ admits a left adjoint.
+
+By \cite[Prop.~5.2.7.8]{lurie2009HTT}, this amounts to showing that every $A\in\mathsf{PAnRing}^\mathrm{cn}_\lambda$ admits a morphism $\varphi\colon A\to B$, with $B\in\mathsf{AnRing}^\mathrm{cn}_\lambda$, such that precomposition with $\varphi$ induces an equivalence
+\begin{equation}\label{universal property}
+    \operatorname{Map}_{\mathsf{AnRing}^\mathrm{cn}_\lambda}(B,C)\xrightarrow{\ -\circ\varphi\ }\operatorname{Map}_{\mathsf{PAnRing}^\mathrm{cn}_\lambda}(A,C)     \tag{$\ast$}
+\end{equation}
+for every $C\in\mathsf{AnRing}^\mathrm{cn}_\lambda$.
+
+Fix $A\in\mathsf{PAnRing}^\mathrm{cn}_\lambda$. As explained in \cite[Rem.~4.2.5]{camargo2026notessolidgeometry}, the symmetric algebra functor
+\[\operatorname{Sym}^\ast_{A^\triangleright}\colon \mathsf{D}(A^\triangleright)_{\geq 0}\to \mathsf{Cond}_\lambda(\mathsf{Ring})_{A^\triangleright/}\]
+is left adjoint to the forgetful functor, and therefore preserves small colimits. Since the inclusion
+$\mathsf{D}(A)_{\geq 0}\hookrightarrow\mathsf{D}(A^\triangleright)_{\geq 0}$
+admits a left adjoint, \cite[Lem.~5.5.4.17]{lurie2009HTT} implies that the full subcategory
+\[\mathsf{Cond}_\lambda(\mathsf{Ring})_{A/}\colonequals \{\varphi\colon A^\triangleright\to B^\triangleright\mid \varphi_* B^\triangleright\in \mathsf{D}(A)_{\geq 0}\}\]
+of $\mathsf{Cond}_\lambda(\mathsf{Ring})_{A^\triangleright/}$ is reflective. We denote by $G_A$ the corresponding left adjoint.
+
+Let $\varphi\colon A^\triangleright\to B^\triangleright$ be the image of the identity $\operatorname{id}\colon A^\triangleright\to A^\triangleright$ under $G_A$, and equip $B^\triangleright$ with the induced pre-analytic ring structure
+\[\mathsf{D}(B)_{\geq 0}\colonequals \{M\in \mathsf{D}(B^\triangleright)_{\geq 0}\mid \varphi_* M\in \mathsf{D}(A)_{\geq 0}\}.\]
+By construction, $\varphi$ defines a morphism of pre-analytic rings $A\to B$. Moreover, since $\varphi$ belongs to $\mathsf{Cond}_\lambda(\mathsf{Ring})_{A/}$, we have $B^\triangleright\in\mathsf{D}(B)_{\geq 0}$, so that $B\in\mathsf{AnRing}^\mathrm{cn}_\lambda$.
+
+We now verify the universal property of $\varphi$. By \cite[Tag~\href{https://kerodon.net/tag/0328}{0328}]{kerodon}, it suffices to show that the fiber of \eqref{universal property} over any morphism $\psi\colon A\to C$, with $C\in\mathsf{AnRing}^\mathrm{cn}_\lambda$, is contractible. Since $\psi$ is a morphism of pre-analytic rings and $C^\triangleright\in\mathsf{D}(C)_{\geq 0}$, it follows that $\psi_*C^\triangleright\in\mathsf{D}(A)_{\geq 0}$. Thus $\psi$ defines an object of $\mathsf{Cond}_\lambda(\mathsf{Ring})_{A/}$.
+
+By the definition of the pre-analytic ring structure on $B$, every morphism of condensed rings $B^\triangleright\to C^\triangleright$ over $A^\triangleright$ is automatically a morphism of pre-analytic rings. Consequently, the fiber in question identifies with
+\[\operatorname{Map}_{\mathsf{Cond}_\lambda(\mathsf{Ring})_{A/}}(\varphi,\psi)\simeq \operatorname{Map}_{\mathsf{Cond}_\lambda(\mathsf{Ring})_{A^\triangleright/}}(\operatorname{id},\psi),\]
+where the equivalence follows from the adjunction defining $G_A$. The latter mapping anima is contractible, since $\operatorname{id}$ is initial in $\mathsf{Cond}_\lambda(\mathsf{Ring})_{A^\triangleright/}$, as desired.
 \end{proof}
 
-For convenience, we record the following consequence of the preceding proof.
+\begin{proof}[Proof of Theorem~\ref{AnRing is presentable}]
+It follows from Proposition~\ref{completion functor}, Corollary~\ref{PAnRing is complete}, and \cite[Tag~\href{https://kerodon.net/tag/04JX}{04JX}]{kerodon} that $\mathsf{AnRing}_\lambda$ is complete and that the inclusion preserves and reflects small limits. By \cite[Cor.~4.1.12]{camargo2026notessolidgeometry}, we also have that the category $\mathsf{AnRing}_\lambda$ is stable under sifted, hence filtered, colimits in $\mathsf{PAnRing}_\lambda$. The desired result then follows from Theorem~\ref{PAnRing is presentable} and Proposition~\ref{enhanced reflection theorem}.
+\end{proof}
+
+These results being particularly relevant in the light setting ($\lambda=\aleph_1$), we note that
+\[((2^{<\lambda})^{\aleph_0})^+=(2^{\aleph_0})^+\]
+in this case. Consequently, both $\mathsf{AnRing}_{\aleph_1}$ and $\mathsf{PAnRing}_{\aleph_1}$ are $(2^{\aleph_0})^+$-presentable. For convenience, we record the following consequence of the preceding proof.
 
 \begin{corollary}\label{AnRing is complete}
-   The category $\mathsf{AnRing}$ is complete. Moreover, the inclusion
-   \[\mathsf{AnRing}\hookrightarrow\mathsf{PAnRing}\] 
+   The category $\mathsf{AnRing}_\lambda$ is complete. Moreover, the inclusion
+   \[\mathsf{AnRing}_{\lambda}\hookrightarrow\mathsf{PAnRing}_{\lambda}\] 
    preserves and reflects small limits. 
 \end{corollary}

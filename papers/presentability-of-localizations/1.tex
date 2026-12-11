@@ -34,7 +34,7 @@ For the application to analytic rings, we impose an additional condition on a Bo
 \[\overline{\mathsf{Loc}}_\kappa(\mathsf{V})\subseteq\mathsf{Loc}_\kappa(\mathsf{V}),\qquad\overline{\mathsf{Loc}}^\otimes_\kappa(\mathsf{W})\subseteq\mathsf{Loc}^\otimes_\kappa(\mathsf{W}).\]
 In the symmetric monoidal setting, this condition is weaker than the familiar notion of a \emph{smashing localization} \cite[Thm.~7.7]{reflectionprinciple}. The distinction is essential for our application: the completion functor associated with an analytic ring, introduced below, is smashing if and only if it is an equivalence. 
 
-Recall that, for a regular cardinal $\mu$, a category is \emph{$\mu$-accessible} if it satisfies the definition of $\mu$-presentability above, except that it is not required to admit all small colimits. The following theorem shows that the subcategories introduced above are accessible and provides an explicit bound on their accessibility rank.
+For a regular cardinal $\mu$, a category is \emph{$\mu$-accessible} if it satisfies the conditions for $\mu$\nobreakdash-presentability given above, except that it need not admit all small colimits. The following theorem establishes the accessibility of the subcategories introduced above and provides an explicit bound on their accessibility ranks. These categories need not, however, be presentable: in Remark~\ref{counterexample}, we exhibit a diagram in $\overline{\mathsf{Loc}}_\kappa(\ast)$ that admits no colimit.
 
 \begin{introthm}[\ref{main categorical theorem}, \ref{main theorem on monoidal localizations}]\label{thm B}
 Let $\mu>\kappa$ be a regular cardinal satisfying $\operatorname{ecf}(\mu)\geq\kappa$, and suppose that $\mathsf{V}$ and $\mathsf{W}$ are $\mu$-compact. Then $\overline{\mathsf{Loc}}_\kappa(\mathsf{V})$ and $\overline{\mathsf{Loc}}^\otimes_\kappa(\mathsf{W})$ are $\mu$-accessible. Moreover, the natural inclusions
@@ -71,7 +71,9 @@ maps $\mathsf{D}(B)$ into $\mathsf{D}(A)$. We denote by $\mathsf{PAnRing}$ the c
 The categories $\mathsf{PAnRing}$ and $\mathsf{AnRing}$ are $\mu$-presentable, for $\mu=(2^{\aleph_0})^+$.
 \end{introthm}
 
-The $\mu$-presentability of analytic rings was announced in \cite[Lecture~15]{ClausenScholzeAnalyticStacks}, but, to our knowledge, a proof has not appeared in the literature; with the question being raised as an open point in \cite[\S1.2, Footnote~2]{camargo2026notessolidgeometry}. As an immediate consequence of presentability, we obtain the following completeness statement, for which we are not aware of an independent proof.
+The $\mu$-presentability of analytic rings was announced in \cite[Lecture~15]{ClausenScholzeAnalyticStacks}, but, to our knowledge, a proof has not appeared in the literature; with the question being raised as an open point in \cite[\S1.2, Footnote~2]{camargo2026notessolidgeometry}. We were informed by Clausen and Scholze in private communication that their argument is specific to $\mathsf{AnRing}$ and does not yield analogues of Theorems~\ref{thm A} and~\ref{thm B}. Our result is also more general, as it applies to $\lambda$-light (pre-)analytic rings for every uncountable cardinal $\lambda$.
+
+As an immediate consequence of presentability, we obtain the following completeness statement, for which we are not aware of an independent proof.
 
 \begin{introcor}[\ref{PAnRing is complete}, \ref{AnRing is complete}]
 The categories $\mathsf{PAnRing}$ and $\mathsf{AnRing}$ are complete. Moreover, the inclusion $\mathsf{AnRing}\hookrightarrow\mathsf{PAnRing}$ preserves and reflects small limits. 
@@ -101,7 +103,7 @@ In addition to the notation introduced above, we use the following conventions.
 \begin{itemize}[leftmargin=*, itemsep=0.5\baselineskip, topsep=0.5\baselineskip, parsep=0pt, before={\interlinepenalty=10000}]
     \item \emph{Cardinals.} For a cardinal $\kappa$, we write $2^{<\kappa}=\sup_{\tau<\kappa}2^\tau$, where $\tau$ ranges over cardinals, and denote by $\kappa^+$ the least cardinal strictly greater than $\kappa$. The cardinality of a set $X$ is denoted by $\# X$.
 
-    \item \emph{Categories and animae.} We denote the categories of small categories and small animae by $\mathsf{Cat}$ and $\mathsf{Ani}$, respectively, and their large counterparts by $\widehat{\mathsf{Cat}}$ and $\widehat{\mathsf{Ani}}$.
+    \item \emph{Categories and animae.} We denote the categories of small categories and small animae by $\mathsf{Cat}$ and $\mathsf{Ani}$. We denote the category of large categories $\widehat{\mathsf{Cat}}$.
 
     \item \emph{Compact objects.} For a regular cardinal $\kappa$, we denote by $\mathsf{C}^\kappa\subseteq\mathsf{C}$ the full subcategory of $\kappa$-compact objects: those objects $X$ for which $\operatorname{Map}_{\mathsf{C}}(X,-)$ preserves $\kappa$-filtered colimits.
 

@@ -434,3 +434,43 @@ which belong to $\mathsf{Acc}_\mu$ (and preserve $\kappa$-filtered colimits) and
 \begin{remark}
 The same arguments prove variants of Theorems~\ref{main categorical theorem} and \ref{main theorem on monoidal localizations}, as well as of Corollary~\ref{main theorem on monoidal localizations2}, in which coslice categories are replaced by slice categories. In these variants, the assumptions that $\mathsf{V}$ and $\mathsf{W}$ be $\mu$-compact are not needed. The proofs are the same, except that Proposition~\ref{lemma on accessible coslices} is replaced by \cite[Tags~\href{https://kerodon.net/tag/06HU}{06HU} and \href{https://kerodon.net/tag/06LJ}{06LJ}]{kerodon}.
 \end{remark}
+
+We finish this section explaining that, even though $\overline{\mathsf{Loc}}_\kappa$ is accessible, it is not presentable. For that, we present an explicit diagram that has no colimit.
+
+\begin{remark}[A diagram with no colimit]\label{counterexample}
+Let $s,t\colon \overline{\mathsf{Loc}}_\kappa\to \mathsf{Pr}^\mathsf{L}_\kappa$ denote the source and target functors, respectively. The functor $t$ admits a right adjoint, given by
+\[\mathsf{E}\mapsto (\operatorname{id}\colon \mathsf{E}\to\mathsf{E}).\]
+In particular, $t$ preserves all colimits that exist in $\overline{\mathsf{Loc}}_\kappa$. Similarly, one might expect $s$ to admit a right adjoint given by
+\[\mathsf{E}\mapsto(\mathsf{E}\to\ast).\]
+However, the canonical functor $\mathsf{E}\to\ast$ may fail to be in $\overline{\mathsf{Loc}}_\kappa$: its right adjoint $\ast\to\mathsf{E}$ preserves small colimits if and only if $\mathsf{E}$ is pointed.
+
+This motivates restricting attention to pointed categories. Let $\mathsf{Pr}^{\mathsf{L},\mathrm{pt}}_\kappa\subseteq \mathsf{Pr}^\mathsf{L}_\kappa$ be the full subcategory spanned by the pointed $\kappa$-presentable categories, and let $\overline{\mathsf{Loc}}_\kappa^\mathrm{pt}\subseteq \overline{\mathsf{Loc}}_\kappa$ be the full subcategory spanned
+by the localizations whose source and target lie in $\mathsf{Pr}^{\mathsf{L},\mathrm{pt}}_\kappa$. The restricted source functor
+\[s\colon \overline{\mathsf{Loc}}_\kappa^\mathrm{pt}\to \mathsf{Pr}^{\mathsf{L},\mathrm{pt}}_\kappa\]
+admits a right adjoint given by $\mathsf{E}\mapsto(\mathsf{E}\to\ast)$. As a result, $s$ preserves all colimits that exist in $\overline{\mathsf{Loc}}_\kappa^\mathrm{pt}$.
+
+Let $\{F_i\colon \mathsf{C}_i\to\mathsf{D}_i\}_{i\in\mathsf{I}}$ be a diagram in $\overline{\mathsf{Loc}}_\kappa^\mathrm{pt}$, and suppose that it admits a colimit $F\colon\mathsf{C}\to\mathsf{D}$ in $\overline{\mathsf{Loc}}_\kappa$. Since $t$ preserves colimits, we have
+\[\mathsf{D}\simeq\operatornamewithlimits{colim}_{i\in\mathsf{I}}\mathsf{D}_i\]
+in $\mathsf{Pr}^\mathsf{L}_\kappa$. Equivalently, $\mathsf{D}$ is the limit in $\widehat{\mathsf{Cat}}$ of the diagram obtained by passing to right adjoints. Since each $\mathsf{D}_i$ is pointed and the transition functors, being right adjoints, preserve zero objects, this limit is pointed.
+
+By assumption, the right adjoint of $F$ preserves small limits and colimits. Since $\mathsf{D}$ is pointed, it follows that $\mathsf{C}$ is pointed as well. Thus, $F$ belongs to $\overline{\mathsf{Loc}}_\kappa^\mathrm{pt}$ and remains a colimit of the $F_i$ in this full subcategory. Now, since $s$ preserves colimits, we obtain
+\[\mathsf{C}\simeq\operatornamewithlimits{colim}_{i\in\mathsf{I}}\mathsf{C}_i\]
+in $\mathsf{Pr}^{\mathsf{L},\mathrm{pt}}_\kappa$. Moreover, the corresponding limit in $\widehat{\mathsf{Cat}}$, formed using the right adjoints of the transition functors, lies in $\mathsf{Pr}^{\mathsf{L},\mathrm{pt}}_\kappa$ and hence agrees with $\mathsf{C}$. Combining this with the analogous description of $\mathsf{D}$, we conclude that the right adjoint of $F$ is the limit of the right adjoints of the $F_i$ in
+\[\mathsf{Fun}(\Delta^1,\widehat{\mathsf{Cat}}).\]
+
+We now apply this observation to an example inspired by \cite[Ex.~7.8]{lawson2020introductionbousfieldlocalization}. Denote by $u\colon\mathsf{Ani}_\ast\to\ast$ the canonical functor, and suppose that the span
+% https://q.uiver.app/#q=WzAsMyxbMCwwLCIoXFxtYXRoc2Z7QW5pfV9cXGFzdFxceHJpZ2h0YXJyb3d7XFwgXFxvcGVyYXRvcm5hbWV7aWR9XFwgfVxcbWF0aHNme0FuaX1fXFxhc3QpIl0sWzIsMCwiKFxcbWF0aHNme0FuaX1fXFxhc3RcXHhyaWdodGFycm93e1xcIFxcb3BlcmF0b3JuYW1le2lkfVxcIH1cXG1hdGhzZntBbml9X1xcYXN0KSJdLFswLDEsIihcXG1hdGhzZntBbml9X1xcYXN0XFx4cmlnaHRhcnJvd3tcXCB1XFwgfVxcYXN0KSJdLFswLDEsIihcXFNpZ21hLFxcU2lnbWEpIl0sWzAsMiwiKFxcb3BlcmF0b3JuYW1le2lkfSx1KSIsMl1d
+\[\begin{tikzcd}[ampersand replacement=\&]
+	{(\mathsf{Ani}_\ast\xrightarrow{\ \operatorname{id}\ }\mathsf{Ani}_\ast)} \&\& {(\mathsf{Ani}_\ast\xrightarrow{\ \operatorname{id}\ }\mathsf{Ani}_\ast)} \\
+	{(\mathsf{Ani}_\ast\xrightarrow{\ u\ }\ast)}
+	\arrow["{(\Sigma,\Sigma)}", from=1-1, to=1-3]
+	\arrow["{(\operatorname{id},u)}"', from=1-1, to=2-1]
+\end{tikzcd}\]
+admits a colimit $F\colon\mathsf{C}\to\mathsf{D}$ in $\overline{\mathsf{Loc}}_\kappa$. By the preceding discussion, the right adjoint $G\colon\mathsf{D}\to\mathsf{C}$ identifies with the inclusion
+\[\mathsf{D}\simeq \{X\in \mathsf{Ani}_\ast\mid \Omega X\simeq \ast\}\hookrightarrow \mathsf{Ani}_\ast \simeq\mathsf{C}.\]
+Consequently, $F$ identifies with the functor $X\mapsto\operatorname{cofib}(X_0\to X)$, where $X_0$ denotes the path component of the base point of $X$.
+
+To show that the span above does not admit a colimit in $\overline{\mathsf{Loc}}_\kappa$, we exhibit a pushout that $G$ fails to preserve. Indeed, the pushout
+\[\ast\sqcup_{S^0}\ast\]
+computed in $\mathsf{C}$ is equivalent to $S^1$, whereas the corresponding pushout in $\mathsf{D}$ is equivalent to $F(S^1)\simeq\ast$. Thus, $G$ does not preserve this pushout, contradicting the assumption that its left adjoint $F$ belongs to $\overline{\mathsf{Loc}}_\kappa$. We conclude that $\overline{\mathsf{Loc}}_\kappa$ is not cocomplete and hence not presentable.
+\end{remark}
