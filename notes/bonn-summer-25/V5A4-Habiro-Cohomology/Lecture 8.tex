@@ -32,7 +32,7 @@ By virtue of $(\A^{1,\an}_{\Hcal^{\an}})^{\Hab}$ being a ring object, there shou
 To construct $x\mapsto 1-^{\Hab}x$, we pick $x\in\GG_{m,\Hcal^{\an}}^{\an}\setminus G$ and seek to construct a $G$-torsor together with an injective map to $\GG_{m,\Hcal^{\an}}^{\an}$. Equivalently, this will be a subspace of $\GG_{m}^{\an}$ that is a $G$-torsor. 
 \begin{definition}[$1-^{\Hab}x$]\label{def: 1-Habx}
     $1-^{\Hab}x$ is the set of all $y\in\GG_{m,\Hcal^{\an}}^{\an}$ such that the sequence 
-    $$\sum_{k,\ell\geq0, k+\ell=n}(-1)^{k+\ell}q^{\frac{k(k-1)}{2}+\frac{\ell(\ell-1)}{2}}\left[\substack{n \\ n \hspace{0.3cm}\ell\hspace{0.3cm}n-k-\ell}\right]_{q}x^{k}y^{\ell}$$
+    $$\sum_{k,\ell\geq0, k+\ell \leq n}(-1)^{k+\ell}q^{\frac{k(k-1)}{2}+\frac{\ell(\ell-1)}{2}}\left[\substack{n \\ k \hspace{0.3cm}\ell\hspace{0.3cm}n-k-\ell}\right]_{q}x^{k}y^{\ell}$$
     has rapid decay. 
 \end{definition}
 The origin of this theory arises from some Cartier duality computations for algebraic groups: we seek to produce a map $\GG_{m,\Hcal}^{\an}\setminus G\to \GG_{m}/G$, but we can identify the latter with $\Hom_{\mathsf{add}}(G^{\vee}/q^{\ZZ},B\GG_{m})$ of additive homomorphisms where $G^{\vee}$ is the Cartier dual of $G$. We can write 
